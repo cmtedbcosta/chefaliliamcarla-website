@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chef Aliliam Carla · Private Chef & Home Cooking</title>
+<meta name="description" content="Private chef, home cooking, cooking lessons and grocery service. Soulful Brazilian and international cuisine by Chef Aliliam Carla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6f1;
+    --bg-alt: #f2ebe2;
+    --surface: #ffffff;
+    --ink: #2a211c;
+    --ink-soft: #6b5d53;
+    --line: #e4d9cc;
+    /* Brand colours sampled from the logo: blush #f1dede, rose #d699b1 */
+    --blush: #f1dede;
+    --rose: #d699b1;
+    --rose-light: #ecc3d3;
+    --accent: #a8587a;
+    --accent-ink: #ffffff;
+    --accent-soft: var(--blush);
+    --green: #2f4a3a;
+    --radius: 18px;
+    --max: 1180px;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0 0 1em; }
+
+  /* Content that exists in only one language */
+  html[lang="en"] [data-lang="pt"],
+  html[lang="pt"] [data-lang="en"] { display: none !important; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 112px 0; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 18px;
+  }
+  .section-title { font-size: clamp(34px, 4.6vw, 54px); }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .lede { color: var(--ink-soft); font-size: 18px; max-width: 58ch; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 26px; border-radius: 999px;
+    font: 500 15px/1 var(--sans); text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #8f4766; }
+  .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* Header */
+  /* The logo PNG has a solid blush background, so the header uses that exact colour */
+  header.site {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: var(--blush); color: var(--ink);
+    transition: box-shadow .3s ease;
+  }
+  header.site.scrolled { box-shadow: 0 1px 0 rgba(168,88,122,.18), 0 8px 24px -16px rgba(60,30,40,.3); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .nav-right { display: flex; align-items: center; gap: 22px; }
+  .brand { display: block; flex: none; }
+  .brand img { height: 44px; width: auto; }
+  .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { text-decoration: none; font-size: 14.5px; font-weight: 500; opacity: .88; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .btn { padding: 11px 20px; opacity: 1; }
+  .menu-toggle { display: none; background: none; border: 0; color: inherit; padding: 8px; margin-right: -8px; cursor: pointer; }
+  .menu-toggle svg { width: 26px; height: 26px; }
+
+  .lang-switch {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .lang-switch button {
+    background: none; border: 0; color: inherit; cursor: pointer;
+    font: 600 12px/1 var(--sans); letter-spacing: .08em;
+    padding: 7px 10px; border-radius: 999px; opacity: .7; transition: all .2s ease;
+  }
+  .lang-switch button:hover { opacity: 1; }
+  .lang-switch button[aria-pressed="true"] { background: currentColor; opacity: 1; }
+  .lang-switch button[aria-pressed="true"] span { color: var(--blush); }
+
+  /* Hero */
+  .hero {
+    position: relative; min-height: 100svh; display: flex; align-items: flex-end;
+    padding: 76px 0 88px; color: #fff; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url("https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/topmenu-standard.jpg") center 30% / cover no-repeat;
+    transform: scale(1.04);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,14,10,.45) 0%, rgba(20,14,10,.15) 35%, rgba(20,14,10,.78) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; }
+  .hero h1 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 300; max-width: 13ch; }
+  .hero h1 em { font-style: italic; color: var(--rose-light); }
+  .hero p { font-size: 19px; max-width: 52ch; margin: 28px 0 36px; color: rgba(255,255,255,.88); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 28px; margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.22); font-size: 14px; color: rgba(255,255,255,.8);
+  }
+  .hero-meta strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; color: #fff; }
+
+  /* Intro */
+  .intro { padding: 120px 0 80px; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; }
+  .intro blockquote {
+    margin: 0; font-family: var(--serif); font-weight: 300;
+    font-size: clamp(28px, 3.4vw, 40px); line-height: 1.25;
+  }
+  .intro blockquote em { color: var(--accent); }
+  .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 32px; }
+  .pillar h3 { font-size: 21px; margin-bottom: 8px; }
+  .pillar p { color: var(--ink-soft); font-size: 15.5px; margin: 0; }
+  .pillar .num { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 15px; display: block; margin-bottom: 10px; }
+
+  /* Services */
+  .services { background: var(--bg-alt); }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 56px; flex-wrap: wrap; }
+  .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .service {
+    background: var(--surface); border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 1px 0 var(--line);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .service:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(60,35,20,.28); }
+  .service-img { aspect-ratio: 16 / 10; overflow: hidden; }
+  .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .service:hover .service-img img { transform: scale(1.04); }
+  .service-body { padding: 30px 32px 32px; display: flex; flex-direction: column; flex: 1; }
+  .service-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+  .service h3 { font-size: 28px; }
+  .price { font-family: var(--serif); font-size: 22px; color: var(--accent); white-space: nowrap; }
+  .price small { font-family: var(--sans); font-size: 13px; color: var(--ink-soft); }
+  .service p { color: var(--ink-soft); font-size: 15.5px; }
+  .service-foot {
+    margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--ink-soft);
+  }
+  .service-foot a { color: var(--accent); font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .service-foot a:hover { text-decoration: underline; }
+
+  .info-band {
+    margin-top: 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px;
+  }
+  .info-card { background: var(--surface); border-radius: var(--radius); padding: 32px; box-shadow: 0 1px 0 var(--line); }
+  .info-card h3 { font-size: 22px; margin-bottom: 16px; }
+  .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15.5px; color: var(--ink-soft); }
+  .checklist li { display: flex; gap: 12px; }
+  .checklist li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 4px; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8587a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat; }
+  .offer { background: var(--green); color: #fff; }
+  .offer .eyebrow { color: var(--rose-light); margin-bottom: 10px; }
+  .offer-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .offer-row:last-of-type { border-bottom: 0; }
+  .offer-row span:last-child { font-family: var(--serif); font-size: 26px; }
+  .offer small { display: block; margin-top: 10px; color: rgba(255,255,255,.7); font-size: 13px; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; counter-reset: step; }
+  .step { position: relative; padding-top: 28px; border-top: 1px solid var(--line); }
+  .step::before {
+    counter-increment: step; content: "0" counter(step);
+    font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 15px;
+    display: block; margin-bottom: 14px;
+  }
+  .step h3 { font-size: 22px; margin-bottom: 10px; }
+  .step p { color: var(--ink-soft); font-size: 15.5px; margin: 0; }
+
+  /* Menu */
+  .menu { background: var(--ink); color: #f3ebe3; }
+  .menu .section-title em { color: var(--rose-light); }
+  .menu .eyebrow { color: var(--rose-light); }
+  .menu .lede { color: rgba(243,235,227,.72); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 44px 0 36px; }
+  .tab {
+    background: transparent; color: rgba(243,235,227,.75); border: 1px solid rgba(243,235,227,.22);
+    padding: 10px 18px; border-radius: 999px; font: 500 14px/1 var(--sans); cursor: pointer;
+    transition: all .2s ease;
+  }
+  .tab:hover { color: #fff; border-color: rgba(243,235,227,.5); }
+  .tab[aria-selected="true"] { background: #f3ebe3; color: var(--ink); border-color: #f3ebe3; }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .dish-list { list-style: none; padding: 0; margin: 0; columns: 3 260px; column-gap: 48px; }
+  .dish-list li {
+    break-inside: avoid; padding: 11px 0; border-bottom: 1px solid rgba(243,235,227,.1);
+    font-size: 15.5px;
+  }
+  .dish-list li small { display: block; color: rgba(243,235,227,.55); font-size: 13px; margin-top: 2px; }
+  .menu-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
+  .note { border: 1px solid rgba(243,235,227,.16); border-radius: 14px; padding: 20px 22px; font-size: 14.5px; color: rgba(243,235,227,.78); }
+  .note strong { color: #fff; display: block; margin-bottom: 4px; font-weight: 600; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: center; }
+  .about-photo { position: relative; }
+  .about-photo img { border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .about-photo .badge {
+    position: absolute; right: -24px; bottom: 36px; background: var(--surface); border-radius: 14px;
+    padding: 18px 22px; box-shadow: 0 20px 40px -20px rgba(60,35,20,.35); font-size: 13.5px; color: var(--ink-soft);
+  }
+  .about-photo .badge strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .about p { color: var(--ink-soft); }
+  .timeline { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 0; }
+  .timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .timeline li span { font-family: var(--serif); color: var(--accent); font-size: 18px; }
+
+  /* Testimonials */
+  .testimonials { background: var(--accent-soft); }
+  .t-wrap { position: relative; margin-top: 52px; }
+  .t-track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px;
+  }
+  .t-track::-webkit-scrollbar { display: none; }
+  .t-card {
+    scroll-snap-align: start; background: var(--surface); border-radius: var(--radius); padding: 34px 32px;
+    display: flex; flex-direction: column; margin: 0;
+  }
+  .t-card .mark { font-family: var(--serif); font-size: 64px; line-height: .6; color: var(--accent); height: 28px; }
+  .t-card p { font-size: 16px; color: var(--ink); flex: 1; }
+  .t-card footer { font-size: 14px; font-weight: 600; padding-top: 16px; border-top: 1px solid var(--line); }
+  .t-card footer span { display: block; font-weight: 400; color: var(--ink-soft); font-size: 13px; }
+  .t-controls { display: flex; gap: 10px; }
+  .t-btn {
+    width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: transparent;
+    color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: all .2s ease;
+  }
+  .t-btn:hover { background: var(--ink); color: var(--bg); }
+  .t-btn svg { width: 18px; height: 18px; }
+
+  /* Events */
+  .events-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+  .events-feature {
+    position: relative; border-radius: var(--radius); overflow: hidden; min-height: 520px; color: #fff;
+    display: flex; align-items: flex-end; padding: 44px;
+  }
+  .events-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .events-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(20,14,10,.8)); }
+  .events-feature > div { position: relative; z-index: 1; max-width: 46ch; }
+  .events-feature h2 { font-size: clamp(32px, 3.8vw, 46px); margin-bottom: 14px; }
+  .events-feature p { color: rgba(255,255,255,.85); }
+  .events-side { display: grid; gap: 24px; grid-template-rows: 1fr auto; }
+  .events-side .photo { border-radius: var(--radius); overflow: hidden; min-height: 260px; }
+  .events-side .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Contact */
+  .contact { background: var(--green); color: #fff; }
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: center; }
+  .contact .eyebrow { color: var(--rose-light); }
+  .contact .section-title em { color: var(--rose-light); }
+  .contact .lede { color: rgba(255,255,255,.78); margin-top: 20px; }
+  .contact-list { display: grid; gap: 14px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 14px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    text-decoration: none; transition: background .2s ease;
+  }
+  .contact-item:hover { background: rgba(255,255,255,.13); }
+  .contact-item .ico { width: 44px; height: 44px; border-radius: 50%; background: var(--rose-light); color: var(--green); display: grid; place-items: center; flex: none; }
+  .contact-item .ico svg { width: 20px; height: 20px; }
+  .contact-item small { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .contact-item span { font-size: 17px; }
+
+  footer.site { padding: 32px 0; font-size: 13.5px; color: var(--ink-soft); background: var(--blush); }
+  footer.site .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px 32px; flex-wrap: wrap; }
+  footer.site .foot-brand { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer.site .foot-brand img { height: 40px; width: auto; }
+  footer.site a { text-decoration: none; }
+  footer.site a:hover { color: var(--accent); }
+  footer.site nav { display: flex; gap: 22px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    section { padding: 84px 0; }
+    .intro-grid, .about-grid, .contact-grid, .events-grid, .info-band { grid-template-columns: 1fr; gap: 48px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .t-track { grid-auto-columns: calc((100% - 24px) / 2); }
+    .about-photo { max-width: 460px; }
+    .about-photo .badge { right: 16px; }
+    .events-side { grid-template-rows: auto; }
+  }
+  @media (max-width: 860px) {
+    .nav-right { gap: 12px; }
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: fixed; inset: 76px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 0;
+      background: var(--blush); color: var(--ink); padding: 8px 24px 24px; box-shadow: 0 12px 24px -12px rgba(0,0,0,.2);
+      transform: translateY(-8px); opacity: 0; pointer-events: none; transition: all .25s ease;
+    }
+    .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+    .nav-links li { width: 100%; }
+    .nav-links a:not(.btn) { display: block; padding: 14px 0; border-bottom: 1px solid rgba(168,88,122,.18); font-size: 16px; }
+    .nav-links .btn { margin-top: 18px; }
+  }
+  @media (max-width: 420px) {
+    .brand img { height: 34px; }
+    .nav-right { gap: 8px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    section { padding: 72px 0; }
+    .hero { padding-bottom: 56px; }
+    .hero p { font-size: 17px; }
+    .hero-meta { gap: 20px; margin-top: 40px; }
+    .hero-meta strong { font-size: 22px; }
+    .service-grid, .pillars, .menu-notes, .steps { grid-template-columns: 1fr; }
+    .service-body { padding: 24px; }
+    .service h3 { font-size: 24px; }
+    .t-track { grid-auto-columns: 88%; }
+    .events-feature { min-height: 440px; padding: 28px; }
+    .info-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/image-high-s7ztu7.png?enable-io=true&width=600" width="186" height="44" alt="Chef Aliliam Carla">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#events" data-i18n="nav.events">Events</a></li>
+        <li><a class="btn btn-primary" href="https://booking.chefaliliamcarla.com" data-i18n="nav.book">Book a session</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true" lang="en" title="English"><span>EN</span></button>
+        <button type="button" data-set-lang="pt" aria-pressed="false" lang="pt" title="Português"><span>PT</span></button>
+      </div>
+      <button class="menu-toggle" data-i18n-aria="nav.open" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-bg" role="img" data-i18n-aria="hero.img" aria-label="Chef Aliliam Carla preparing fresh ingredients"></div>
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--rose-light)" data-i18n="hero.eyebrow">Private chef · Home cooking</span>
+      <h1 data-i18n="hero.title">Unforgettable moments at the table, <em>made with love.</em></h1>
+      <p data-i18n="hero.text">Comforting, homemade meals prepared in your own kitchen by Chef Aliliam Carla. Save time, eat well, and rediscover the warm memories that good food brings.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact"><span data-i18n="hero.cta">Plan your meals</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#services" data-i18n="hero.cta2">Explore services</a>
+      </div>
+      <div class="hero-meta">
+        <div data-i18n="hero.m1"><strong>Since 2016</strong>Working as a personal chef</div>
+        <div data-i18n="hero.m2"><strong>90+ dishes</strong>Brazilian &amp; international</div>
+        <div data-i18n="hero.m3"><strong>4 services</strong>From meal prep to private dinners</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="intro">
+    <div class="wrap intro-grid">
+      <blockquote class="reveal" data-i18n="intro.quote">
+        “In just a few hours, a whole month of <em>real, homemade food</em> waiting in your freezer.”
+      </blockquote>
+      <div class="pillars reveal">
+        <div class="pillar"><span class="num">i.</span><h3 data-i18n="p1.t">Fresh &amp; nutritious</h3><p data-i18n="p1.d">Rooted in a nutrition career that began in 2005, every menu balances flavour and wellbeing.</p></div>
+        <div class="pillar"><span class="num">ii.</span><h3 data-i18n="p2.t">Tailored to you</h3><p data-i18n="p2.d">Menus are built around your tastes, your household and your routine.</p></div>
+        <div class="pillar"><span class="num">iii.</span><h3 data-i18n="p3.t">Zero-waste minded</h3><p data-i18n="p3.d">Precise ingredient planning and smart shopping mean nothing goes to waste.</p></div>
+        <div class="pillar"><span class="num">iv.</span><h3 data-i18n="p4.t">Spotless kitchen</h3><p data-i18n="p4.d">Utensils washed and countertops sanitised before I leave.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <span class="eyebrow" data-i18n="svc.eyebrow">Services</span>
+          <h2 class="section-title" data-i18n="svc.title">Choose your <em>experience</em></h2>
+        </div>
+        <p class="lede" style="margin:0" data-i18n="svc.lede">Every service includes menu suggestions, ingredient calculation and a ready-to-use shopping list.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service reveal">
+          <div class="service-img"><img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/homecooking2-high.jpg?enable-io=true&crop=1.3333%3A1&width=900" alt="Freshly prepared home-cooked dishes" data-i18n-alt="s1.alt" loading="lazy"></div>
+          <div class="service-body">
+            <div class="service-top"><h3>Home cooking</h3><span class="price">€35 <small data-i18n="per.hour">/ hour</small></span></div>
+            <p data-i18n="s1.d">Expert guidance in crafting the perfect menu, precise ingredient planning for your household, and a complete shopping list. A 3-hour session yields up to 6 recipes; 4 hours, up to 8 dishes.</p>
+            <div class="service-foot"><span data-i18n="s1.h">Mon–Fri · 9:00–13:00 · min. 3 hours</span><a href="https://booking.chefaliliamcarla.com" data-i18n="book">Book →</a></div>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service-img"><img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/personalchef-high.jpg?enable-io=true&crop=1.3333%3A1%2Coffset-y60&width=900" alt="Plated dishes prepared by a personal chef" data-i18n-alt="s2.alt" loading="lazy"></div>
+          <div class="service-body">
+            <div class="service-top"><h3>Personal chef</h3><span class="price">€50 <small data-i18n="per.hour">/ hour</small></span></div>
+            <p data-i18n="s2.d">An intimate gathering or exclusive dinner, crafted for you and your guests. Table styling and decorative arrangements can be added to elevate the atmosphere.</p>
+            <div class="service-foot"><span data-i18n="by.arrangement">Time slot by arrangement</span><a href="#contact" data-i18n="enquire">Enquire →</a></div>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service-img"><img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/cookinglesson-high.jpg?enable-io=true&crop=1.3333%3A1%2Coffset-y41&width=900" alt="A private cooking lesson in progress" data-i18n-alt="s3.alt" loading="lazy"></div>
+          <div class="service-body">
+            <div class="service-top"><h3 data-i18n="s3.t">Cooking lessons</h3><span class="price">€45 <small data-i18n="per.hour">/ hour</small></span></div>
+            <p data-i18n="s3.d">Fully customised classes, from flavour pairing and knife skills to traditional dishes and advanced techniques, with optional printed material to keep learning.</p>
+            <div class="service-foot"><span data-i18n="by.arrangement">Time slot by arrangement</span><a href="#contact" data-i18n="enquire">Enquire →</a></div>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="service-img"><img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/groceries-high.jpg?enable-io=true&crop=1.3333%3A1%2Coffset-y39&width=900" alt="Carefully selected fresh groceries" data-i18n-alt="s4.alt" loading="lazy"></div>
+          <div class="service-body">
+            <div class="service-top"><h3 data-i18n="s4.t">Groceries service</h3><span class="price">€35 <small data-i18n="per.hour">/ hour</small></span></div>
+            <p data-i18n="s4.d">Beyond the shopping list, I hand-pick products that balance quality and value, with a strong focus on minimising waste for an efficient, cost-effective experience.</p>
+            <div class="service-foot"><span data-i18n="s4.h">Mon–Fri · 9:00–17:00</span><a href="https://booking.chefaliliamcarla.com" data-i18n="book">Book →</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="info-band">
+        <div class="info-card reveal">
+          <h3 data-i18n="inc.t">Included with every service</h3>
+          <ul class="checklist">
+            <li data-i18n="inc.1">Menu suggestions and ingredient calculation</li>
+            <li data-i18n="inc.2">Shopping list preparation</li>
+            <li data-i18n="inc.3">Cleaning of all utensils used while cooking</li>
+            <li data-i18n="inc.4">Sanitising of the kitchen countertop (floor cleaning not included)</li>
+            <li data-i18n="inc.5">Travel fee of €0.30/km plus parking costs</li>
+          </ul>
+        </div>
+        <div class="info-card offer reveal">
+          <span class="eyebrow" data-i18n="offer.eyebrow">Special offer</span>
+          <h3 data-i18n="offer.t">Home cooking bundles</h3>
+          <div class="offer-row"><span data-i18n="offer.3">3 hours</span><span>€100</span></div>
+          <div class="offer-row"><span data-i18n="offer.4">4 hours</span><span>€130</span></div>
+          <small data-i18n="offer.note">Valid for cash payments only.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
+        <h2 class="section-title" data-i18n="how.title">Simple, from <em>first message</em> to full freezer</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3 data-i18n="st1.t">Choose your dishes</h3><p data-i18n="st1.d">Pick favourites from the menu, or ask for suggestions tailored to your household.</p></div>
+        <div class="step reveal"><h3 data-i18n="st2.t">Get your list</h3><p data-i18n="st2.d">You receive an exact shopping list, or let the groceries service handle it for you.</p></div>
+        <div class="step reveal"><h3 data-i18n="st3.t">I cook at your home</h3><p data-i18n="st3.d">Fresh ingredients, careful technique, and meals portioned for the days ahead.</p></div>
+        <div class="step reveal"><h3 data-i18n="st4.t">Just heat &amp; enjoy</h3><p data-i18n="st4.d">A clean kitchen, a stocked fridge, and one less thing to think about.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="head-row reveal" style="margin-bottom:0">
+        <div>
+          <span class="eyebrow" data-i18n="menu.eyebrow">Menu suggestions</span>
+          <h2 class="section-title" data-i18n="menu.title">Soulful Brazilian flavours, <em>and beyond</em></h2>
+        </div>
+        <p class="lede" style="margin:0" data-i18n="menu.lede">A starting point for your menu. Anything with flour can be made gluten-free, and dairy dishes lactose-free.</p>
+      </div>
+
+      <div class="tabs" role="tablist" data-i18n-aria="menu.tabs" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="m-main" id="t-main" data-i18n="tab.main">Main dishes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-side" id="t-side" data-i18n="tab.side">Sides &amp; vegetarian</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-soup" id="t-soup" data-i18n="tab.soup">Soups &amp; creams</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-special" id="t-special" data-i18n="tab.special">Special preparations</button>
+      </div>
+
+      <div class="menu-panel active" id="m-main" role="tabpanel" aria-labelledby="t-main">
+        <ul class="dish-list" data-lang="en">
+          <li>Chicken pancake with white sauce</li>
+          <li>Ground beef pancake with red sauce</li>
+          <li>Spinach pancake with chicken and white sauce</li>
+          <li>Spinach pancake with ground beef and red sauce</li>
+          <li>Ground beef lasagna</li>
+          <li>Chicken lasagna</li>
+          <li>Zucchini Bolognese lasagna</li>
+          <li>Chicken eggplant lasagna</li>
+          <li>Ham and cheese lasagna</li>
+          <li>Eggplant lasagna with ground beef</li>
+          <li>Zucchini lasagna with chicken</li>
+          <li>Baked kibbeh</li>
+          <li>Shrimp pie</li>
+          <li>Chicken pie</li>
+          <li>Tuna pie</li>
+          <li>Calabrese sausage, tomato and cheese pie</li>
+          <li>Ground beef escondidinho<small>Shepherd’s pie–style casserole</small></li>
+          <li>Chicken escondidinho</li>
+          <li>Shrimp escondidinho</li>
+          <li>Chicken stroganoff</li>
+          <li>Beef stroganoff</li>
+          <li>Shrimp stroganoff</li>
+          <li>Chicken fillet with sautéed onions</li>
+          <li>Chicken fillet à pizzaiolo<small>Tomato, herbs and cheese</small></li>
+          <li>Grilled boneless chicken thigh</li>
+          <li>Chicken in saffron sauce</li>
+          <li>Chicken strips with sautéed onions</li>
+          <li>Beef strips with sautéed onions</li>
+          <li>Baked pamonha stuffed with chicken</li>
+          <li>Beef steak with sautéed onions</li>
+          <li>Beef steak à pizzaiolo</li>
+          <li>Roasted chicken</li>
+          <li>Korean-style chicken</li>
+          <li>Frango xadrez<small>Chicken stir-fry</small></li>
+          <li>Beef in teriyaki sauce</li>
+          <li>Meatballs in sauce</li>
+          <li>Braised beef</li>
+          <li>Beef in dark sauce</li>
+          <li>Beef in cheese sauce</li>
+          <li>Beef in mushroom sauce</li>
+          <li>Sautéed pork strips with onions and peppers</li>
+          <li>Grilled pork shoulder with sautéed onions</li>
+          <li>Pork cubes with vegetables</li>
+          <li>Baked fish with vegetables</li>
+          <li>Baked fish in coconut milk</li>
+          <li>Baked fish with capers, onions and cherry tomatoes</li>
+          <li>Fish in creamy spinach and cherry tomato sauce</li>
+          <li>Fish in creamy mushroom sauce</li>
+          <li>Fish moqueca</li>
+          <li>Fish and shrimp moqueca</li>
+          <li>Shrimp moqueca</li>
+          <li>Plantain moqueca</li>
+          <li>Shrimp bobó</li>
+          <li>Chicken bobó</li>
+          <li>Pumpkin stuffed with ground beef</li>
+          <li>Pumpkin stuffed with spinach and bacon</li>
+          <li>Camarão internacional<small>Creamy shrimp with rice and cheese</small></li>
+          <li>Creamy shrimp</li>
+          <li>Shrimp in cheese sauce</li>
+          <li>Rice with beef</li>
+          <li>Rice with sausage</li>
+          <li>Galinhada<small>Chicken rice</small></li>
+          <li>Ricotta and spinach pancake</li>
+          <li>Cheese pancake</li>
+          <li>Ricotta and spinach lasagna</li>
+          <li>Mushroom lasagna</li>
+          <li>Four-cheese lasagna</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Panqueca de frango ao molho branco</li>
+          <li>Panqueca de carne moída ao molho vermelho</li>
+          <li>Panqueca de espinafre com frango ao molho branco</li>
+          <li>Panqueca de espinafre com carne moída ao molho vermelho</li>
+          <li>Lasanha de carne moída</li>
+          <li>Lasanha de frango</li>
+          <li>Lasanha de abobrinha à bolonhesa</li>
+          <li>Lasanha de berinjela com frango</li>
+          <li>Lasanha de queijo e presunto</li>
+          <li>Lasanha de berinjela com carne moída</li>
+          <li>Lasanha de abobrinha com frango</li>
+          <li>Quibe assado</li>
+          <li>Torta de camarão</li>
+          <li>Torta de frango</li>
+          <li>Torta de atum</li>
+          <li>Torta de linguiça calabresa, tomate e queijo</li>
+          <li>Escondidinho de carne moída</li>
+          <li>Escondidinho de frango</li>
+          <li>Escondidinho de camarão</li>
+          <li>Strogonoff de frango</li>
+          <li>Strogonoff de carne</li>
+          <li>Strogonoff de camarão</li>
+          <li>Filé de frango acebolado</li>
+          <li>Filé de frango à pizzaiolo</li>
+          <li>Coxa desossada grelhada</li>
+          <li>Frango ao molho de açafrão</li>
+          <li>Isca de frango acebolada</li>
+          <li>Isca de carne acebolada</li>
+          <li>Pamonha assada recheada com frango</li>
+          <li>Bife acebolado</li>
+          <li>Bife à pizzaiolo</li>
+          <li>Frango assado</li>
+          <li>Frango coreano</li>
+          <li>Frango xadrez</li>
+          <li>Carne ao molho teriyaki</li>
+          <li>Almôndegas ao molho</li>
+          <li>Carne de panela</li>
+          <li>Carne ao molho escuro</li>
+          <li>Carne ao molho de queijos</li>
+          <li>Carne ao molho de cogumelos</li>
+          <li>Lombo suíno em tiras refogado com cebola e pimentões</li>
+          <li>Copa lombo grelhado acebolado</li>
+          <li>Lombo em cubos com legumes</li>
+          <li>Peixe assado com legumes</li>
+          <li>Peixe assado no leite de coco</li>
+          <li>Peixe assado com alcaparras, cebola e tomate-cereja</li>
+          <li>Peixe ao molho cremoso de espinafre e tomate-cereja</li>
+          <li>Peixe ao molho cremoso de cogumelos</li>
+          <li>Moqueca de peixe</li>
+          <li>Moqueca de peixe com camarão</li>
+          <li>Moqueca de camarão</li>
+          <li>Moqueca de banana-da-terra</li>
+          <li>Bobó de camarão</li>
+          <li>Bobó de frango</li>
+          <li>Abóbora recheada com carne moída</li>
+          <li>Abóbora recheada com espinafre e bacon</li>
+          <li>Camarão internacional</li>
+          <li>Camarão cremoso</li>
+          <li>Camarão ao molho de queijos</li>
+          <li>Arroz com carne</li>
+          <li>Arroz com linguiça</li>
+          <li>Arroz com frango<small>Galinhada</small></li>
+          <li>Arroz com legumes e carne moída</li>
+          <li>Panqueca de ricota com espinafre</li>
+          <li>Panqueca de queijos</li>
+          <li>Lasanha de ricota com espinafre</li>
+          <li>Lasanha de cogumelos</li>
+          <li>Lasanha 4 queijos</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-side" role="tabpanel" aria-labelledby="t-side">
+        <ul class="dish-list" data-lang="en">
+          <li>Garlic sautéed broccoli</li>
+          <li>Broccoli and cauliflower with garlic</li>
+          <li>Broccoli with potatoes and carrots in garlic</li>
+          <li>Garlic potatoes</li>
+          <li>Baked potatoes</li>
+          <li>Buttered potatoes</li>
+          <li>Potatoes with corn</li>
+          <li>Potatoes with carrots and green beans in garlic</li>
+          <li>Potatoes with peas</li>
+          <li>Vegetables in butter</li>
+          <li>Vegetables with garlic</li>
+          <li>Roasted vegetables</li>
+          <li>Grilled vegetables</li>
+          <li>Eggplant caponata</li>
+          <li>Zucchini caponata</li>
+          <li>Vegetable ratatouille</li>
+          <li>Vegetable pancake with white sauce</li>
+          <li>Vegetable pie</li>
+          <li>Mushroom escondidinho</li>
+          <li>Mushroom stroganoff</li>
+          <li>Mushroom lasagna</li>
+          <li>Vegetable lasagna</li>
+          <li>Cheese lasagna</li>
+          <li>Rice</li>
+          <li>Rice with vegetables</li>
+          <li>Beans</li>
+          <li>Corn cream</li>
+          <li>Sautéed corn</li>
+          <li>Baked pamonha stuffed with cheese</li>
+          <li>Roasted pumpkin</li>
+          <li>Sautéed pumpkin</li>
+          <li>Pumpkin stuffed with mushrooms</li>
+          <li>Mushroom ragout</li>
+          <li>Sautéed mushrooms with vegetables</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Brócolis ao alho</li>
+          <li>Brócolis com couve-flor ao alho</li>
+          <li>Brócolis com batata e cenoura ao alho</li>
+          <li>Batata ao alho</li>
+          <li>Batata assada</li>
+          <li>Batata na manteiga</li>
+          <li>Batata com milho</li>
+          <li>Batata com cenoura e vagem ao alho</li>
+          <li>Batata com ervilhas</li>
+          <li>Legumes na manteiga</li>
+          <li>Legumes ao alho</li>
+          <li>Legumes assados</li>
+          <li>Legumes grelhados</li>
+          <li>Caponata de berinjela</li>
+          <li>Caponata de abobrinha</li>
+          <li>Ratatouille de legumes</li>
+          <li>Panqueca de legumes ao molho branco</li>
+          <li>Torta de legumes</li>
+          <li>Escondidinho de cogumelos</li>
+          <li>Strogonoff de cogumelos</li>
+          <li>Lasanha de cogumelos</li>
+          <li>Lasanha de legumes</li>
+          <li>Lasanha de queijos</li>
+          <li>Arroz</li>
+          <li>Arroz com legumes</li>
+          <li>Feijão</li>
+          <li>Creme de milho</li>
+          <li>Milho refogado</li>
+          <li>Pamonha assada recheada com queijo</li>
+          <li>Abóbora assada</li>
+          <li>Abóbora refogada</li>
+          <li>Abóbora recheada com cogumelos</li>
+          <li>Ragu de cogumelos</li>
+          <li>Cogumelos refogados com legumes</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-soup" role="tabpanel" aria-labelledby="t-soup">
+        <ul class="dish-list" data-lang="en">
+          <li>Vegetable soup with beef</li>
+          <li>Vegetable soup with chicken</li>
+          <li>Chicken broth with rice</li>
+          <li>Chicken broth with cornmeal</li>
+          <li>Pumpkin cream with shrimp and coconut milk</li>
+          <li>Pumpkin cream with bacon and sausage</li>
+          <li>Pumpkin cream</li>
+          <li>Pea cream</li>
+          <li>Pea cream with bacon and sausage</li>
+          <li>Caldo verde with sausage<small>Kale and cassava</small></li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Sopa de legumes com carne</li>
+          <li>Sopa de legumes com frango</li>
+          <li>Canja de galinha com arroz</li>
+          <li>Canja de galinha com fubá</li>
+          <li>Creme de abóbora com camarão e leite de coco</li>
+          <li>Creme de abóbora com bacon e linguiça</li>
+          <li>Creme de abóbora</li>
+          <li>Creme de ervilhas</li>
+          <li>Creme de ervilhas com bacon e linguiça</li>
+          <li>Caldo verde com linguiça<small>Couve e mandioca</small></li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-special" role="tabpanel" aria-labelledby="t-special">
+        <ul class="dish-list" data-lang="en">
+          <li>Full feijoada<small>With rice, collard greens, vinaigrette, farofa and orange</small></li>
+          <li>Sushi</li>
+          <li>Baked salmon stuffed with shrimp</li>
+          <li>Beef parmegiana<small>Not recommended for freezing</small></li>
+          <li>Beef roulade</li>
+          <li>Chicken fricassée</li>
+          <li>Feijão tropeiro<small>Beans with sausage, bacon, eggs and farofa</small></li>
+          <li>Flan / Brazilian pudding</li>
+          <li>Roast beef, air-fryer style</li>
+          <li>Homemade cakes</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Feijoada completa<small>Com arroz, couve, vinagrete, farofa e laranja</small></li>
+          <li>Sushi</li>
+          <li>Salmão assado recheado com camarões</li>
+          <li>Bife à parmegiana<small>Não aconselhável congelar</small></li>
+          <li>Rocambole de carne</li>
+          <li>Fricassê de frango</li>
+          <li>Feijão tropeiro</li>
+          <li>Pudim</li>
+          <li>Carne assada inteira na airfryer</li>
+          <li>Bolos caseiros</li>
+        </ul>
+      </div>
+
+      <div class="menu-notes">
+        <div class="note" data-i18n="note.diet"><strong>Dietary needs</strong>Dishes made with flour can be prepared gluten-free; those with dairy can be made lactose-free.</div>
+        <div class="note" data-i18n="note.special"><strong>Special preparations</strong>Require a minimum 4-hour booking. Depending on the dish, no additional recipes may fit in that session.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/img_20190309_085725-high.jpg?enable-io=true&crop=4%3A5&width=900" alt="Chef Aliliam Carla in her chef's jacket" data-i18n-alt="about.alt" loading="lazy">
+        <div class="badge" data-i18n="about.badge"><strong>20 yrs</strong>in nutrition &amp; food</div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="about.eyebrow">About the chef</span>
+        <h2 class="section-title" style="margin-bottom:28px" data-i18n="about.title">Hello, I’m <em>Aliliam</em></h2>
+        <p data-i18n="about.p1">With a career in Nutrition that began in 2005, I built a strong foundation in food production before expanding into gastronomy, completing my degree with a focus on fine cuisine in 2018.</p>
+        <p data-i18n="about.p2">Since 2016 I’ve worked as a personal chef, creating culinary experiences with precision, creativity and deep respect for ingredients. I cook across many international cuisines, but my true specialty is the rich, diverse and soulful flavour of Brazil.</p>
+        <p data-i18n="about.p3">My mission: to turn every occasion into a memorable moment through thoughtful, personal menus.</p>
+        <ul class="timeline">
+          <li><span>2005</span><div data-i18n="tl.1">Began career in Nutrition &amp; Food Production</div></li>
+          <li><span>2016</span><div data-i18n="tl.2">Started working as a Personal Chef</div></li>
+          <li><span>2018</span><div data-i18n="tl.3">Degree in Gastronomy, focus on Fine Cuisine</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials: quotes stay in the language the client wrote them in -->
+  <section class="testimonials" aria-label="Testimonials">
+    <div class="wrap">
+      <div class="head-row reveal" style="margin-bottom:0">
+        <div>
+          <span class="eyebrow" data-i18n="t.eyebrow">Kind words</span>
+          <h2 class="section-title" data-i18n="t.title">What our clients <em>say</em></h2>
+        </div>
+        <div class="t-controls">
+          <button class="t-btn" data-dir="-1" data-i18n-aria="t.prev" aria-label="Previous testimonials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="t-btn" data-dir="1" data-i18n-aria="t.next" aria-label="Next testimonials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="t-wrap">
+        <div class="t-track" tabindex="0">
+          <figure class="t-card"><div class="mark">“</div><p lang="en">I don’t know what my routine would look like without her. In just three hours, she prepares all the meals I need for the entire month, always with outstanding professionalism, fresh ingredients and without waste. Truly life-changing.</p><footer>Patrícia Wu<span data-i18n="t.years">Home cooking, several years</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p lang="en">Chef Aliliam is an absolute gem! Reliable, talented, and incredibly kind. The meals are always fresh, super tasty, and healthy. If you’re looking to simplify your life without sacrificing quality, look no further!</p><footer>Luca Mallia<span data-i18n="t.hc">Home cooking</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p lang="en">The meals are consistently healthy, delicious, and thoughtfully prepared. Not having to plan meals or worry about grocery shopping is such a relief, and she always leaves the kitchen spotless.</p><footer>Filipa Martinho<span data-i18n="t.hc">Home cooking</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p lang="en">We both work full-time and have a small child, so it’s incredibly reassuring to know a good meal is always taken care of. All we have to do is heat it up. Even my dog adores her!</p><footer>Fernando &amp; Charlene Cardoso<span data-i18n="t.hc">Home cooking</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p lang="en">She offers several menu options, so there’s always something for everyone, and her food truly brings the comforting sense of homemade meals. Very professional, and the kitchen is spotless after.</p><footer>Rita Pinto<span data-i18n="t.hc">Home cooking</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p lang="en">The food was delicious, with that comforting homemade taste made with care, and she even left the place completely clean and organised afterward. Practical, warm, and made all the difference.</p><footer>Danielle Sigmond<span data-i18n="t.hc">Home cooking</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p lang="en">Now I have food for practically the whole month in the freezer. I only have to make rice and a salad for a complete, tasty meal. Always punctual, organised, and a clean kitchen!</p><footer>Julia C.<span data-i18n="t.hc">Home cooking</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p data-lang="en" lang="en">Chef Aliliam’s help makes my life lighter and our meals tastier and more nutritious. It’s the best investment we’ve made!</p><p data-lang="pt" lang="pt">Sua ajuda deixa minha vida mais leve e nossas refeições mais gostosas e nutritivas.</p><footer>Carolina Costa<span data-i18n="t.hc">Home cooking</span></footer></figure>
+          <figure class="t-card"><div class="mark">“</div><p lang="pt">É impressionante a quantidade de comida que ela consegue preparar em apenas quatro horas, e ainda deixa a cozinha impecável. As comidas vêm temperadas com muito carinho e sempre acompanhadas do sorriso dela.</p><footer>Guilherme &amp; Ludmilla Zampier<span data-i18n="t.year">Client for over a year</span></footer></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events">
+    <div class="wrap events-grid">
+      <div class="events-feature reveal">
+        <img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/events-standard.jpg" alt="An elegantly styled dinner table with irises" data-i18n-alt="ev.alt" loading="lazy">
+        <div>
+          <span class="eyebrow" style="color:var(--rose-light)" data-i18n="ev.eyebrow">Private dining &amp; events</span>
+          <h2 data-i18n="ev.title">Intimate dinners, beautifully set</h2>
+          <p data-i18n="ev.text">From birthday dinners to celebrations at home: a curated menu, refined plating and optional table styling, all designed around your occasion.</p>
+          <a class="btn btn-primary" href="#contact" style="margin-top:8px" data-i18n="ev.cta">Plan an event</a>
+        </div>
+      </div>
+      <div class="events-side">
+        <div class="photo reveal"><img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/bottom2-standard.jpg" alt="Chef Aliliam plating appetisers for guests" data-i18n-alt="ev.alt2" loading="lazy"></div>
+        <div class="info-card reveal">
+          <h3 data-i18n="ev.card">Personal chef service</h3>
+          <ul class="checklist">
+            <li data-i18n="ev.c1">Menu designed for you and your guests</li>
+            <li data-i18n="ev.c2">Table styling &amp; decoration available</li>
+            <li data-i18n="ev.c3">€50 per hour, time slot by arrangement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="c.eyebrow">Get in touch</span>
+        <h2 class="section-title" data-i18n="c.title">Planning a special meal, or just <em>want your evenings back?</em></h2>
+        <p class="lede" data-i18n="c.lede">Send a message and let’s talk about your household, your favourite dishes and what you’d like to celebrate.</p>      </div>
+      <div class="contact-list reveal">
+        <a class="contact-item" href="https://api.whatsapp.com/send?phone=31638034326" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+          <div><small>WhatsApp</small><span data-i18n="c.wa">Message me directly</span></div>
+        </a>
+        <a class="contact-item" href="tel:+31638034326">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <div><small data-i18n="c.phone">Phone</small><span>+31 6 38034326</span></div>
+        </a>
+        <a class="contact-item" href="mailto:contact@chefaliliamcarla.com">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <div><small>Email</small><span>contact@chefaliliamcarla.com</span></div>
+        </a>
+        <a class="contact-item" href="https://instagram.com/chefaliliamcarla" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
+          <div><small>Instagram</small><span>@chefaliliamcarla</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <img src="https://primary.jwwb.nl/public/h/z/c/temp-wiibezereyyukzejtxvo/image-high-s7ztu7.png?enable-io=true&width=600" width="169" height="40" alt="Chef Aliliam Carla" loading="lazy">
+      <span>© <span id="year">2026</span> Chef Aliliam Carla</span>
+    </div>
+    <nav>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#menu" data-i18n="nav.menu">Menu</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Portuguese copy. English lives in the HTML and is read back from it.
+  const PT = {
+    'meta.title': 'Chef Aliliam Carla · Chef Particular & Home Cooking',
+    'meta.desc': 'Chef particular, home cooking, aulas de culinária e serviço de mercado. Culinária brasileira e internacional com a Chef Aliliam Carla.',
+    'nav.services': 'Serviços',
+    'nav.menu': 'Cardápio',
+    'nav.about': 'Sobre',
+    'nav.events': 'Eventos',
+    'nav.contact': 'Contato',
+    'nav.book': 'Agende uma sessão',
+    'nav.open': 'Abrir menu',
+    'hero.img': 'Chef Aliliam Carla preparando ingredientes frescos',
+    'hero.eyebrow': 'Chef particular · Home cooking',
+    'hero.title': 'Momentos inesquecíveis à mesa, <em>feitos com carinho.</em>',
+    'hero.text': 'Comida caseira e reconfortante, preparada na sua própria cozinha pela Chef Aliliam Carla. Ganhe tempo, coma bem e reviva as memórias afetivas que só uma boa comida traz.',
+    'hero.cta': 'Planeje suas refeições',
+    'hero.cta2': 'Conheça os serviços',
+    'hero.m1': '<strong>Desde 2016</strong>Atuando como personal chef',
+    'hero.m2': '<strong>90+ pratos</strong>Brasileiros &amp; internacionais',
+    'hero.m3': '<strong>4 serviços</strong>Do home cooking aos jantares privados',
+    'intro.quote': '“Em poucas horas, um mês inteiro de <em>comida de verdade, caseira,</em> esperando no seu freezer.”',
+    'p1.t': 'Fresco &amp; nutritivo',
+    'p1.d': 'Com uma trajetória na Nutrição desde 2005, cada cardápio equilibra sabor e bem-estar.',
+    'p2.t': 'Feito para você',
+    'p2.d': 'Cardápios montados de acordo com seu paladar, sua família e sua rotina.',
+    'p3.t': 'Sem desperdício',
+    'p3.d': 'Cálculo preciso dos ingredientes e compras inteligentes: nada vai para o lixo.',
+    'p4.t': 'Cozinha impecável',
+    'p4.d': 'Utensílios lavados e bancada higienizada antes de eu ir embora.',
+    'svc.eyebrow': 'Serviços',
+    'svc.title': 'Escolha a sua <em>experiência</em>',
+    'svc.lede': 'Todos os serviços incluem sugestões de cardápio, cálculo de ingredientes e uma lista de compras pronta para usar.',
+    'per.hour': '/ hora',
+    'book': 'Agendar →',
+    'enquire': 'Consultar →',
+    'by.arrangement': 'Horário a combinar',
+    's1.alt': 'Pratos caseiros recém-preparados',
+    's1.d': 'Orientação na escolha do cardápio, dimensionamento preciso dos ingredientes para a sua casa e uma lista de compras completa. 3 horas rendem até 6 receitas; 4 horas, até 8 preparações.',
+    's1.h': 'Seg–sex · 9h–13h · mín. 3 horas',
+    's2.alt': 'Pratos empratados por uma personal chef',
+    's2.d': 'Uma festa íntima ou um jantar exclusivo, criado para você e seus convidados. A montagem da mesa e os arranjos também podem ser contratados para tornar o momento ainda mais especial.',
+    's3.alt': 'Uma aula de culinária particular',
+    's3.t': 'Aulas de culinária',
+    's3.d': 'Aulas totalmente personalizadas, de harmonização de sabores e cortes a pratos típicos e técnicas avançadas, com material impresso opcional para continuar aprendendo.',
+    's4.alt': 'Compras frescas selecionadas com cuidado',
+    's4.t': 'Serviço de mercado',
+    's4.d': 'Além de preparar a lista, faço a seleção criteriosa de produtos que aliam qualidade e custo-benefício, com atenção especial à redução de desperdícios.',
+    's4.h': 'Seg–sex · 9h–17h',
+    'inc.t': 'Incluído em todos os serviços',
+    'inc.1': 'Sugestões de cardápio e cálculo de ingredientes',
+    'inc.2': 'Preparação da lista de compras',
+    'inc.3': 'Limpeza dos utensílios usados no preparo',
+    'inc.4': 'Higienização da bancada da cozinha (não inclui limpeza do piso)',
+    'inc.5': 'Taxa de deslocamento de €0,30/km mais custos de estacionamento',
+    'offer.eyebrow': 'Oferta especial',
+    'offer.t': 'Pacotes de home cooking',
+    'offer.3': '3 horas',
+    'offer.4': '4 horas',
+    'offer.note': 'Válido apenas para pagamento em dinheiro.',
+    'how.eyebrow': 'Como funciona',
+    'how.title': 'Simples, da <em>primeira mensagem</em> ao freezer cheio',
+    'st1.t': 'Escolha os pratos',
+    'st1.d': 'Selecione seus favoritos do cardápio ou peça sugestões pensadas para a sua família.',
+    'st2.t': 'Receba a lista',
+    'st2.d': 'Você recebe uma lista de compras exata, ou deixa o serviço de mercado cuidar disso.',
+    'st3.t': 'Eu cozinho na sua casa',
+    'st3.d': 'Ingredientes frescos, técnica cuidadosa e refeições porcionadas para os próximos dias.',
+    'st4.t': 'É só aquecer &amp; aproveitar',
+    'st4.d': 'Cozinha limpa, geladeira abastecida e uma preocupação a menos.',
+    'menu.eyebrow': 'Sugestões de cardápio',
+    'menu.title': 'Sabores brasileiros com alma, <em>e muito mais</em>',
+    'menu.lede': 'Um ponto de partida para o seu cardápio. Preparos com farinha podem ser feitos sem glúten, e os com leite, sem lactose.',
+    'menu.tabs': 'Categorias do cardápio',
+    'tab.main': 'Pratos principais',
+    'tab.side': 'Acompanhamentos &amp; vegetarianos',
+    'tab.soup': 'Sopas &amp; cremes',
+    'tab.special': 'Preparações especiais',
+    'note.diet': '<strong>Restrições alimentares</strong>Os preparos com farinhas podem ser feitos sem glúten, e os com leite e derivados, sem lactose.',
+    'note.special': '<strong>Preparações especiais</strong>Exigem contratação mínima de 4 horas. Dependendo da preparação escolhida, não haverá outras preparações na sessão.',
+    'about.alt': 'Chef Aliliam Carla com seu dólmã',
+    'about.badge': '<strong>20 anos</strong>em nutrição &amp; alimentação',
+    'about.eyebrow': 'Sobre a chef',
+    'about.title': 'Olá, eu sou a <em>Aliliam</em>',
+    'about.p1': 'Com uma jornada na Nutrição que começou em 2005, me especializei em Unidades de Alimentação e Nutrição. Em 2018, concluí a graduação em Gastronomia, com foco em Alta Gastronomia.',
+    'about.p2': 'Desde 2016 atuo como Personal Chef, criando experiências culinárias com precisão, criatividade e profundo respeito pelos ingredientes. Cozinho pratos de diversas culinárias internacionais, mas minha verdadeira especialidade são os sabores ricos, diversos e cheios de alma da cozinha brasileira.',
+    'about.p3': 'Minha missão: transformar cada ocasião em um momento memorável, com cardápios pensados para você.',
+    'tl.1': 'Início da carreira em Nutrição &amp; Unidades de Alimentação',
+    'tl.2': 'Início como Personal Chef',
+    'tl.3': 'Graduação em Gastronomia, foco em Alta Gastronomia',
+    't.eyebrow': 'Depoimentos',
+    't.title': 'O que nossos clientes <em>dizem</em>',
+    't.prev': 'Depoimentos anteriores',
+    't.next': 'Próximos depoimentos',
+    't.years': 'Home cooking, há vários anos',
+    't.hc': 'Home cooking',
+    't.year': 'Cliente há mais de um ano',
+    'ev.alt': 'Uma mesa de jantar elegante com íris',
+    'ev.alt2': 'Chef Aliliam finalizando entradas para os convidados',
+    'ev.eyebrow': 'Jantares privados &amp; eventos',
+    'ev.title': 'Jantares íntimos, mesas encantadoras',
+    'ev.text': 'De jantares de aniversário a comemorações em casa: cardápio exclusivo, empratamento refinado e montagem de mesa opcional, tudo pensado para a sua ocasião.',
+    'ev.cta': 'Planeje seu evento',
+    'ev.card': 'Serviço de personal chef',
+    'ev.c1': 'Cardápio criado para você e seus convidados',
+    'ev.c2': 'Montagem de mesa &amp; decoração disponíveis',
+    'ev.c3': '€50 por hora, horário a combinar',
+    'c.eyebrow': 'Fale comigo',
+    'c.title': 'Planejando uma refeição especial, ou só <em>quer suas noites de volta?</em>',
+    'c.lede': 'Mande uma mensagem e vamos conversar sobre a sua família, seus pratos favoritos e o que você quer celebrar.',
+    'c.wa': 'Fale comigo diretamente',
+    'c.phone': 'Telefone',
+  };
+
+  const EN = {
+    'meta.title': document.title,
+    'meta.desc': document.querySelector('meta[name="description"]').content,
+  };
+  const textEls = document.querySelectorAll('[data-i18n]');
+  const ariaEls = document.querySelectorAll('[data-i18n-aria]');
+  const altEls = document.querySelectorAll('[data-i18n-alt]');
+  textEls.forEach(el => { EN[el.dataset.i18n] ??= el.innerHTML; });
+  ariaEls.forEach(el => { EN[el.dataset.i18nAria] ??= el.getAttribute('aria-label'); });
+  altEls.forEach(el => { EN[el.dataset.i18nAlt] ??= el.alt; });
+
+  function setLang(lang) {
+    const dict = lang === 'pt' ? PT : EN;
+    const t = key => dict[key] ?? EN[key];
+    document.documentElement.lang = lang;
+    document.title = t('meta.title');
+    document.querySelector('meta[name="description"]').content = t('meta.desc');
+    textEls.forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    ariaEls.forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    altEls.forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === lang));
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  // ?lang=pt wins, then a saved choice, then the browser language
+  let initial = new URLSearchParams(location.search).get('lang');
+  if (!initial) { try { initial = localStorage.getItem('lang'); } catch (e) {} }
+  if (!initial) initial = (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  if (initial === 'pt') setLang('pt');
+
+  // Header state
+  const header = document.querySelector('header.site');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile nav
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.getElementById('nav-links');
+  const setNav = (open) => {
+    links.classList.toggle('open', open);
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', open);
+  };
+  toggle.addEventListener('click', () => setNav(!links.classList.contains('open')));
+  links.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
+
+  // Menu tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('active', on);
+    });
+  }));
+
+  // Testimonials carousel
+  const track = document.querySelector('.t-track');
+  document.querySelectorAll('.t-btn').forEach(btn => btn.addEventListener('click', () => {
+    const card = track.querySelector('.t-card');
+    const step = card.getBoundingClientRect().width + 24;
+    track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+  }));
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
