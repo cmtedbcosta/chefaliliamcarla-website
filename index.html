@@ -219,6 +219,12 @@
     font-size: 15.5px;
   }
   .dish-list li small { display: block; color: rgba(243,235,227,.55); font-size: 13px; margin-top: 2px; }
+  .dish-more {
+    display: none; margin-top: 22px; background: transparent; color: #f3ebe3;
+    border: 1px solid rgba(243,235,227,.35); padding: 12px 22px; border-radius: 999px;
+    font: 500 14px/1 var(--sans); cursor: pointer;
+  }
+  .dish-more:hover { border-color: #f3ebe3; }
   .menu-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
   .note { border: 1px solid rgba(243,235,227,.16); border-radius: 14px; padding: 20px 22px; font-size: 14.5px; color: rgba(243,235,227,.78); }
   .note strong { color: #fff; display: block; margin-bottom: 4px; font-weight: 600; }
@@ -357,6 +363,9 @@
     .hero-meta { gap: 20px; margin-top: 40px; }
     .hero-meta strong { font-size: 22px; }
     .service-grid, .pillars, .menu-notes, .steps { grid-template-columns: 1fr; }
+    /* Long dish lists show 10 dishes until expanded */
+    .dish-list:not(.expanded) li:nth-child(n+11) { display: none; }
+    .dish-more { display: inline-flex; }
     .service-body { padding: 24px; }
     .service h3 { font-size: 24px; }
     .t-track { grid-auto-columns: 88%; }
@@ -1111,6 +1120,32 @@
       document.getElementById(t.getAttribute('aria-controls')).classList.toggle('active', on);
     });
   }));
+
+  // Dish lists: on phones, show the first 10 dishes with a "Show more" button
+  const DISH_LIMIT = 10;
+  const moreText = {
+    en: { more: n => `Show more (${n})`, less: 'Show less' },
+    pt: { more: n => `Mostrar mais (${n})`, less: 'Mostrar menos' }
+  };
+  document.querySelectorAll('.dish-list').forEach(list => {
+    const hidden = list.children.length - DISH_LIMIT;
+    if (hidden <= 0) return;
+    const lang = list.dataset.lang === 'pt' ? 'pt' : 'en';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dish-more';
+    btn.dataset.lang = lang;
+    btn.lang = lang;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = moreText[lang].more(hidden);
+    btn.addEventListener('click', () => {
+      const open = list.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? moreText[lang].less : moreText[lang].more(hidden);
+      if (!open) document.querySelector('.tabs').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    list.after(btn);
+  });
 
   // Testimonials carousel
   const track = document.querySelector('.t-track');
