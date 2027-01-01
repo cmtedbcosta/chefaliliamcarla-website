@@ -236,9 +236,13 @@
   }
   .about-photo .badge strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--accent); line-height: 1; margin-bottom: 4px; }
   .about p { color: var(--ink-soft); }
-  .timeline { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 0; }
-  .timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
-  .timeline li span { font-family: var(--serif); color: var(--accent); font-size: 18px; }
+  .timeline { list-style: none; margin: 40px 0 0; padding: 0; }
+  .timeline li { position: relative; padding: 0 0 30px 36px; font-size: 15.5px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 5px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--rose); }
+  .timeline li:not(:last-child)::after { content: ""; position: absolute; left: 6.5px; top: 25px; bottom: 0; width: 2px; background: var(--rose-light); }
+  .timeline span { display: block; margin-bottom: 4px; font: 400 22px/1.15 var(--serif); color: var(--accent); }
+  .timeline div + div { margin-top: 4px; }
 
   /* Testimonials */
   .testimonials { background: var(--accent-soft); }
@@ -826,12 +830,11 @@
         <p data-i18n="about.p2">My love of food started with what it does for us: I hold a degree in Nutrition from the Universidade Federal de Goiás, in Brazil. Later I followed that curiosity into the kitchen and completed a second degree, in Gastronomy, with a focus on fine cuisine. So your meals are made by someone who cares as much about how they nourish you as how they taste.</p>
         <p data-i18n="about.p3">Since 2018 I’ve been working as a private chef in the Netherlands, cooking in my clients’ own kitchens. I enjoy dishes from all over the world, but my heart is in Brazilian food: generous, colourful and full of soul.</p>
         <p data-i18n="about.p4">Tell me what you love to eat, and I’ll take care of the rest. All you have to do is sit down and enjoy it.</p>
-        <ul class="timeline">
-          <li><span>2005</span><div data-i18n="tl.1">Nutrition, Universidade Federal de Goiás</div></li>
+        <ol class="timeline">
+          <li><span>2005</span><div data-i18n="tl.1">Degree in Nutrition, Universidade Federal de Goiás</div></li>
           <li><span>2016</span><div data-i18n="tl.2">Started working as a Personal Chef</div></li>
-          <li><span>2018</span><div data-i18n="tl.3">Degree in Gastronomy, focus on Fine Cuisine</div></li>
-          <li><span>2018</span><div data-i18n="tl.4">Private chef in the Netherlands</div></li>
-        </ul>
+          <li><span>2018</span><div data-i18n="tl.3">Degree in Gastronomy, focus on Fine Cuisine</div><div data-i18n="tl.4">Private chef in the Netherlands</div></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -1024,7 +1027,7 @@
     'about.p2': 'Minha paixão pela comida começou pelo bem que ela nos faz: sou formada em Nutrição pela Universidade Federal de Goiás. Depois, essa curiosidade me levou para a cozinha e concluí uma segunda graduação, em Gastronomia, com foco em Alta Gastronomia. Por isso, suas refeições são feitas por alguém que cuida tanto da nutrição quanto do sabor.',
     'about.p3': 'Desde 2018 trabalho como chef particular na Holanda, cozinhando na casa dos meus clientes. Gosto de preparar pratos do mundo todo, mas meu coração está na comida brasileira: farta, colorida e cheia de alma.',
     'about.p4': 'Me conte o que você adora comer e deixe o resto comigo. A você, só resta sentar e aproveitar.',
-    'tl.1': 'Nutrição, Universidade Federal de Goiás',
+    'tl.1': 'Graduação em Nutrição, Universidade Federal de Goiás',
     'tl.2': 'Início como Personal Chef',
     'tl.3': 'Graduação em Gastronomia, foco em Alta Gastronomia',
     'tl.4': 'Chef particular na Holanda',
