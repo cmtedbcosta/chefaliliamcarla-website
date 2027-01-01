@@ -164,6 +164,11 @@
   .price { font-family: var(--serif); font-size: 22px; color: var(--accent); white-space: nowrap; }
   .price small { font-family: var(--sans); font-size: 13px; color: var(--ink-soft); }
   .service p { color: var(--ink-soft); font-size: 15.5px; }
+  .service-extra { display: grid; grid-template-columns: 112px 1fr; gap: 20px; margin: 24px 0 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .service-extra img { width: 112px; height: 112px; object-fit: cover; border-radius: 12px; }
+  .service-tag { display: block; margin-bottom: 4px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .service-extra h4 { margin: 0 0 6px; font: 400 20px/1.25 var(--serif); }
+  .service-extra small { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 14px; }
   .service-foot {
     margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line);
     display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--ink-soft);
@@ -361,6 +366,8 @@
     .dish-more { display: inline-flex; }
     .service-body { padding: 24px; }
     .service h3 { font-size: 24px; }
+    .service-extra { grid-template-columns: 80px 1fr; gap: 16px; }
+    .service-extra img { width: 80px; height: 80px; }
     .t-track { grid-auto-columns: 88%; }
     .events-feature { min-height: 440px; padding: 28px; }
     .info-card { padding: 24px; }
@@ -411,7 +418,7 @@
       <div class="hero-meta">
         <div data-i18n="hero.m1"><strong>Since 2016</strong>Working as a personal chef</div>
         <div data-i18n="hero.m2"><strong>90+ dishes</strong>Brazilian &amp; international</div>
-        <div data-i18n="hero.m3"><strong>4 services</strong>From meal prep to private dinners</div>
+        <div data-i18n="hero.m3"><strong>2 services</strong>Home cooking &amp; private chef</div>
       </div>
     </div>
   </section>
@@ -448,6 +455,15 @@
           <div class="service-body">
             <div class="service-top"><h3>Home cooking</h3></div>
             <p data-i18n="s1.d">Expert guidance in crafting the perfect menu, precise ingredient planning for your household, and a complete shopping list. A 3-hour session yields up to 6 recipes; 4 hours, up to 8 dishes.</p>
+            <div class="service-extra">
+              <img src="images/groceries.jpg" alt="Carefully selected fresh groceries" data-i18n-alt="s4.alt" loading="lazy">
+              <div>
+                <span class="service-tag" data-i18n="s4.tag">Optional add-on</span>
+                <h4 data-i18n="s4.t">Groceries service</h4>
+                <p data-i18n="s4.d">Beyond the shopping list, I hand-pick products that balance quality and value, with a strong focus on minimising waste for an efficient, cost-effective experience.</p>
+                <small data-i18n="s4.h">Mon–Fri · 9:00–17:00</small>
+              </div>
+            </div>
             <div class="service-foot"><span data-i18n="s1.h">Mon–Fri · 9:00–13:00 · min. 3 hours</span><a href="https://booking.chefaliliamcarla.com" data-i18n="book">Book →</a></div>
           </div>
         </article>
@@ -455,27 +471,17 @@
         <article class="service reveal">
           <div class="service-img"><img src="images/personal-chef.jpg" alt="Plated dishes prepared by a personal chef" data-i18n-alt="s2.alt" loading="lazy"></div>
           <div class="service-body">
-            <div class="service-top"><h3>Personal chef</h3><span class="price">€50 <small data-i18n="per.hour">/ hour</small></span></div>
+            <div class="service-top"><h3 data-i18n="s2.t">Private chef</h3><span class="price">€50 <small data-i18n="per.hour">/ hour</small></span></div>
             <p data-i18n="s2.d">An intimate gathering or exclusive dinner, crafted for you and your guests. Table styling and decorative arrangements can be added to elevate the atmosphere.</p>
+            <div class="service-extra">
+              <img src="images/cooking-lessons.jpg" alt="A private cooking lesson in progress" data-i18n-alt="s3.alt" loading="lazy">
+              <div>
+                <span class="service-tag" data-i18n="s3.tag">Also available</span>
+                <h4 data-i18n="s3.t">Cooking lessons</h4>
+                <p data-i18n="s3.d">Fully customised classes, from flavour pairing and knife skills to traditional dishes and advanced techniques, with optional printed material to keep learning.</p>
+              </div>
+            </div>
             <div class="service-foot"><span data-i18n="by.arrangement">Time slot by arrangement</span><a href="#contact" data-i18n="enquire">Enquire →</a></div>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="service-img"><img src="images/cooking-lessons.jpg" alt="A private cooking lesson in progress" data-i18n-alt="s3.alt" loading="lazy"></div>
-          <div class="service-body">
-            <div class="service-top"><h3 data-i18n="s3.t">Cooking lessons</h3><span class="price">€45 <small data-i18n="per.hour">/ hour</small></span></div>
-            <p data-i18n="s3.d">Fully customised classes, from flavour pairing and knife skills to traditional dishes and advanced techniques, with optional printed material to keep learning.</p>
-            <div class="service-foot"><span data-i18n="by.arrangement">Time slot by arrangement</span><a href="#contact" data-i18n="enquire">Enquire →</a></div>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="service-img"><img src="images/groceries.jpg" alt="Carefully selected fresh groceries" data-i18n-alt="s4.alt" loading="lazy"></div>
-          <div class="service-body">
-            <div class="service-top"><h3 data-i18n="s4.t">Groceries service</h3></div>
-            <p data-i18n="s4.d">Beyond the shopping list, I hand-pick products that balance quality and value, with a strong focus on minimising waste for an efficient, cost-effective experience.</p>
-            <div class="service-foot"><span data-i18n="s4.h">Mon–Fri · 9:00–17:00</span><a href="https://booking.chefaliliamcarla.com" data-i18n="book">Book →</a></div>
           </div>
         </article>
       </div>
@@ -954,7 +960,7 @@
     'hero.cta2': 'Conheça os serviços',
     'hero.m1': '<strong>Desde 2016</strong>Atuando como personal chef',
     'hero.m2': '<strong>90+ pratos</strong>Brasileiros &amp; internacionais',
-    'hero.m3': '<strong>4 serviços</strong>Do home cooking aos jantares privados',
+    'hero.m3': '<strong>2 serviços</strong>Home cooking &amp; chef particular',
     'intro.quote': '“Em poucas horas, um mês inteiro de <em>comida de verdade, caseira,</em> esperando no seu freezer.”',
     'p1.t': 'Fresco &amp; nutritivo',
     'p1.d': 'Com uma trajetória na Nutrição desde 2005, cada cardápio equilibra sabor e bem-estar.',
@@ -974,11 +980,14 @@
     's1.alt': 'Pratos caseiros recém-preparados',
     's1.d': 'Orientação na escolha do cardápio, dimensionamento preciso dos ingredientes para a sua casa e uma lista de compras completa. 3 horas rendem até 6 receitas; 4 horas, até 8 preparações.',
     's1.h': 'Seg–sex · 9h–13h · mín. 3 horas',
+    's2.t': 'Chef particular',
     's2.alt': 'Pratos empratados por uma personal chef',
     's2.d': 'Uma festa íntima ou um jantar exclusivo, criado para você e seus convidados. A montagem da mesa e os arranjos também podem ser contratados para tornar o momento ainda mais especial.',
+    's3.tag': 'Também disponível',
     's3.alt': 'Uma aula de culinária particular',
     's3.t': 'Aulas de culinária',
     's3.d': 'Aulas totalmente personalizadas, de harmonização de sabores e cortes a pratos típicos e técnicas avançadas, com material impresso opcional para continuar aprendendo.',
+    's4.tag': 'Adicional opcional',
     's4.alt': 'Compras frescas selecionadas com cuidado',
     's4.t': 'Serviço de mercado',
     's4.d': 'Além de preparar a lista, faço a seleção criteriosa de produtos que aliam qualidade e custo-benefício, com atenção especial à redução de desperdícios.',
