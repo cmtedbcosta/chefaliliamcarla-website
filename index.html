@@ -171,20 +171,13 @@
   .service-foot a { color: var(--accent); font-weight: 500; text-decoration: none; white-space: nowrap; }
   .service-foot a:hover { text-decoration: underline; }
 
-  .info-band {
-    margin-top: 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px;
-  }
+  .info-band { margin-top: 40px; }
+  .info-band .checklist { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); column-gap: 48px; }
   .info-card { background: var(--surface); border-radius: var(--radius); padding: 32px; box-shadow: 0 1px 0 var(--line); }
   .info-card h3 { font-size: 22px; margin-bottom: 16px; }
   .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 15.5px; color: var(--ink-soft); }
   .checklist li { display: flex; gap: 12px; }
   .checklist li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 4px; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8587a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat; }
-  .offer { background: var(--green); color: #fff; }
-  .offer .eyebrow { color: var(--rose-light); margin-bottom: 10px; }
-  .offer-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
-  .offer-row:last-of-type { border-bottom: 0; }
-  .offer-row span:last-child { font-family: var(--serif); font-size: 26px; }
-  .offer small { display: block; margin-top: 10px; color: rgba(255,255,255,.7); font-size: 13px; }
 
   /* How it works */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; counter-reset: step; }
@@ -321,7 +314,7 @@
   /* Responsive */
   @media (max-width: 980px) {
     section { padding: 84px 0; }
-    .intro-grid, .about-grid, .contact-grid, .events-grid, .info-band { grid-template-columns: 1fr; gap: 48px; }
+    .intro-grid, .about-grid, .contact-grid, .events-grid { grid-template-columns: 1fr; gap: 48px; }
     .steps { grid-template-columns: repeat(2, 1fr); }
     .t-track { grid-auto-columns: calc((100% - 24px) / 2); }
     .about-photo { max-width: 460px; }
@@ -453,7 +446,7 @@
         <article class="service reveal">
           <div class="service-img"><img src="images/home-cooking.jpg" alt="Freshly prepared home-cooked dishes" data-i18n-alt="s1.alt" loading="lazy"></div>
           <div class="service-body">
-            <div class="service-top"><h3>Home cooking</h3><span class="price">€35 <small data-i18n="per.hour">/ hour</small></span></div>
+            <div class="service-top"><h3>Home cooking</h3></div>
             <p data-i18n="s1.d">Expert guidance in crafting the perfect menu, precise ingredient planning for your household, and a complete shopping list. A 3-hour session yields up to 6 recipes; 4 hours, up to 8 dishes.</p>
             <div class="service-foot"><span data-i18n="s1.h">Mon–Fri · 9:00–13:00 · min. 3 hours</span><a href="https://booking.chefaliliamcarla.com" data-i18n="book">Book →</a></div>
           </div>
@@ -480,7 +473,7 @@
         <article class="service reveal">
           <div class="service-img"><img src="images/groceries.jpg" alt="Carefully selected fresh groceries" data-i18n-alt="s4.alt" loading="lazy"></div>
           <div class="service-body">
-            <div class="service-top"><h3 data-i18n="s4.t">Groceries service</h3><span class="price">€35 <small data-i18n="per.hour">/ hour</small></span></div>
+            <div class="service-top"><h3 data-i18n="s4.t">Groceries service</h3></div>
             <p data-i18n="s4.d">Beyond the shopping list, I hand-pick products that balance quality and value, with a strong focus on minimising waste for an efficient, cost-effective experience.</p>
             <div class="service-foot"><span data-i18n="s4.h">Mon–Fri · 9:00–17:00</span><a href="https://booking.chefaliliamcarla.com" data-i18n="book">Book →</a></div>
           </div>
@@ -497,13 +490,6 @@
             <li data-i18n="inc.4">Sanitising of the kitchen countertop (floor cleaning not included)</li>
             <li data-i18n="inc.5">Travel fee of €0.30/km plus parking costs</li>
           </ul>
-        </div>
-        <div class="info-card offer reveal">
-          <span class="eyebrow" data-i18n="offer.eyebrow">Special offer</span>
-          <h3 data-i18n="offer.t">Home cooking bundles</h3>
-          <div class="offer-row"><span data-i18n="offer.3">3 hours</span><span>€100</span></div>
-          <div class="offer-row"><span data-i18n="offer.4">4 hours</span><span>€130</span></div>
-          <small data-i18n="offer.note">Valid for cash payments only.</small>
         </div>
       </div>
     </div>
@@ -1003,11 +989,6 @@
     'inc.3': 'Limpeza dos utensílios usados no preparo',
     'inc.4': 'Higienização da bancada da cozinha (não inclui limpeza do piso)',
     'inc.5': 'Taxa de deslocamento de €0,30/km mais custos de estacionamento',
-    'offer.eyebrow': 'Oferta especial',
-    'offer.t': 'Pacotes de home cooking',
-    'offer.3': '3 horas',
-    'offer.4': '4 horas',
-    'offer.note': 'Válido apenas para pagamento em dinheiro.',
     'how.eyebrow': 'Como funciona',
     'how.title': 'Simples, da <em>primeira mensagem</em> ao freezer cheio',
     'st1.t': 'Escolha os pratos',
