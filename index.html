@@ -375,6 +375,9 @@
     .hero-meta { gap: 20px; margin-top: 40px; }
     .hero-meta strong { font-size: 22px; }
     .service-grid, .pillars, .steps { grid-template-columns: 1fr; }
+    /* Many categories: one swipeable row instead of a tall stack */
+    .tabs { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding: 0 16px 10px 0; scrollbar-width: thin; scrollbar-color: rgba(243,235,227,.35) transparent; }
+    .tab { flex: none; }
     .pager p { order: -1; flex-basis: 100%; }
     .service-body { padding: 24px; }
     .service h3 { font-size: 24px; }
@@ -429,7 +432,7 @@
       </div>
       <div class="hero-meta">
         <div data-i18n="hero.m1"><strong>Since 2016</strong>Working as a private chef</div>
-        <div data-i18n="hero.m2"><strong>90+ dishes</strong>Brazilian &amp; international</div>
+        <div data-i18n="hero.m2"><strong>130+ dishes</strong>Brazilian &amp; international</div>
         <div data-i18n="hero.m3"><strong>2 services</strong>Home cooking &amp; private chef</div>
       </div>
     </div>
@@ -544,118 +547,138 @@
       </label>
 
       <div class="tabs" role="tablist" data-i18n-aria="menu.tabs" aria-label="Menu categories">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="m-main" id="t-main" data-i18n="tab.main">Main dishes</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="m-side" id="t-side" data-i18n="tab.side">Sides &amp; vegetarian</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="m-soup" id="t-soup" data-i18n="tab.soup">Soups &amp; creams</button>
+        <button class="tab" role="tab" aria-selected="true" aria-controls="m-side-dishes" id="t-side-dishes" data-i18n="tab.side-dishes">Side Dishes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-vegetarian" id="t-vegetarian" data-i18n="tab.vegetarian">Vegetarian</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-pancakes" id="t-pancakes" data-i18n="tab.pancakes">Pancakes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-lasagnas" id="t-lasagnas" data-i18n="tab.lasagnas">Lasagnas</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-bakes-pies" id="t-bakes-pies" data-i18n="tab.bakes-pies">Bakes &amp; pies</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-stroganoffs" id="t-stroganoffs" data-i18n="tab.stroganoffs">Stroganoffs</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-meat-poultry" id="t-meat-poultry" data-i18n="tab.meat-poultry">Meat &amp; poultry</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-moquecas" id="t-moquecas" data-i18n="tab.moquecas">Moquecas</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-asian-style" id="t-asian-style" data-i18n="tab.asian-style">Asian-style</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-fish-seafood" id="t-fish-seafood" data-i18n="tab.fish-seafood">Fish &amp; seafood</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-bobos" id="t-bobos" data-i18n="tab.bobos">Bobós</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-rice-dishes" id="t-rice-dishes" data-i18n="tab.rice-dishes">Rice dishes</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="m-soups" id="t-soups" data-i18n="tab.soups">Soups</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="m-special" id="t-special" data-i18n="tab.special">Special preparations</button>
       </div>
 
       <div id="dish-results">
-      <div class="menu-panel active" id="m-main" role="tabpanel" aria-labelledby="t-main">
-        <h3 class="panel-title" data-i18n="tab.main">Main dishes</h3>
+      <div class="menu-panel active" id="m-side-dishes" role="tabpanel" aria-labelledby="t-side-dishes">
+        <h3 class="panel-title" data-i18n="tab.side-dishes">Side Dishes</h3>
         <ul class="dish-list" data-lang="en">
-          <li>Baked fish in coconut milk</li>
-          <li>Baked fish with capers, onions and cherry tomatoes</li>
-          <li>Baked fish with vegetables</li>
-          <li>Baked kibbeh</li>
-          <li>Baked pamonha stuffed with chicken</li>
-          <li>Beef in cheese sauce</li>
-          <li>Beef in dark sauce</li>
-          <li>Beef in mushroom sauce</li>
-          <li>Beef in teriyaki sauce</li>
-          <li>Beef steak à pizzaiolo</li>
-          <li>Beef steak with sautéed onions</li>
-          <li>Beef strips with sautéed onions</li>
-          <li>Beef stroganoff</li>
-          <li>Braised beef</li>
-          <li>Calabrese sausage, tomato and cheese pie</li>
-          <li>Camarão internacional<small>Creamy shrimp with rice and cheese</small></li>
-          <li>Cheese pancake</li>
-          <li>Chicken bobó</li>
-          <li>Chicken eggplant lasagna</li>
-          <li>Chicken escondidinho</li>
-          <li>Chicken fillet à pizzaiolo<small>Tomato, herbs and cheese</small></li>
-          <li>Chicken fillet with sautéed onions</li>
-          <li>Chicken in saffron sauce</li>
-          <li>Chicken lasagna</li>
-          <li>Chicken pancake with white sauce</li>
-          <li>Chicken pie</li>
-          <li>Chicken strips with sautéed onions</li>
-          <li>Chicken stroganoff</li>
-          <li>Creamy shrimp</li>
-          <li>Eggplant lasagna with ground beef</li>
-          <li>Fish and shrimp moqueca</li>
-          <li>Fish in creamy mushroom sauce</li>
-          <li>Fish in creamy spinach and cherry tomato sauce</li>
-          <li>Fish moqueca</li>
-          <li>Four-cheese lasagna</li>
-          <li>Frango xadrez<small>Chicken stir-fry</small></li>
-          <li>Galinhada<small>Chicken rice</small></li>
-          <li>Grilled boneless chicken thigh</li>
-          <li>Grilled pork shoulder with sautéed onions</li>
-          <li>Ground beef escondidinho<small>Shepherd’s pie–style casserole</small></li>
-          <li>Ground beef lasagna</li>
-          <li>Ground beef pancake with red sauce</li>
-          <li>Ham and cheese lasagna</li>
-          <li>Korean-style chicken</li>
-          <li>Meatballs in sauce</li>
-          <li>Mushroom lasagna</li>
-          <li>Plantain moqueca</li>
-          <li>Pork cubes with vegetables</li>
-          <li>Pumpkin stuffed with ground beef</li>
-          <li>Pumpkin stuffed with spinach and bacon</li>
-          <li>Rice with beef</li>
-          <li>Rice with sausage</li>
-          <li>Rice with vegetables and ground beef</li>
-          <li>Ricotta and spinach lasagna</li>
-          <li>Ricotta and spinach pancake</li>
-          <li>Roasted chicken</li>
-          <li>Sautéed pork strips with onions and peppers</li>
-          <li>Shrimp bobó</li>
-          <li>Shrimp escondidinho</li>
-          <li>Shrimp in cheese sauce</li>
-          <li>Shrimp moqueca</li>
-          <li>Shrimp pie</li>
-          <li>Shrimp stroganoff</li>
-          <li>Spinach pancake with chicken and white sauce</li>
-          <li>Spinach pancake with ground beef and red sauce</li>
-          <li>Tuna pie</li>
-          <li>Zucchini Bolognese lasagna</li>
-          <li>Zucchini lasagna with chicken</li>
+          <li>Brazilian beans</li>
+          <li>Buttered potatoes</li>
+          <li>Buttered vegetables</li>
+          <li>Carrot puree</li>
+          <li>Cassava puree</li>
+          <li>Creamed corn</li>
+          <li>Garlic broccoli</li>
+          <li>Garlic broccoli and cauliflower</li>
+          <li>Garlic broccoli with potato and carrot</li>
+          <li>Garlic potatoes</li>
+          <li>Garlic potatoes with carrot and green beans</li>
+          <li>Garlic vegetables</li>
+          <li>Grilled vegetables</li>
+          <li>Mashed potatoes</li>
+          <li>Plantain puree</li>
+          <li>Potatoes with corn</li>
+          <li>Pumpkin puree</li>
+          <li>Rice with vegetables</li>
+          <li>Roast potatoes</li>
+          <li>Roasted pumpkin</li>
+          <li>Roasted vegetables</li>
+          <li>Sautéed corn</li>
+          <li>Sautéed pumpkin</li>
+          <li>Sweet Potato Mash</li>
+          <li>White rice</li>
         </ul>
         <ul class="dish-list" data-lang="pt" lang="pt">
-          <li>Abóbora recheada com carne moída</li>
-          <li>Abóbora recheada com espinafre e bacon</li>
-          <li>Almôndegas ao molho</li>
-          <li>Arroz com carne</li>
-          <li>Arroz com frango<small>Galinhada</small></li>
-          <li>Arroz com legumes e carne moída</li>
-          <li>Arroz com linguiça</li>
-          <li>Bife à pizzaiolo</li>
-          <li>Bife acebolado</li>
-          <li>Bobó de camarão</li>
-          <li>Bobó de frango</li>
-          <li>Camarão ao molho de queijos</li>
-          <li>Camarão cremoso</li>
-          <li>Camarão internacional</li>
-          <li>Carne ao molho de cogumelos</li>
-          <li>Carne ao molho de queijos</li>
-          <li>Carne ao molho escuro</li>
-          <li>Carne ao molho teriyaki</li>
-          <li>Carne de panela</li>
-          <li>Copa lombo grelhado acebolado</li>
-          <li>Coxa desossada grelhada</li>
-          <li>Escondidinho de camarão</li>
-          <li>Escondidinho de carne moída</li>
-          <li>Escondidinho de frango</li>
-          <li>Filé de frango à pizzaiolo</li>
-          <li>Filé de frango acebolado</li>
-          <li>Frango ao molho de açafrão</li>
-          <li>Frango assado</li>
-          <li>Frango coreano</li>
-          <li>Frango xadrez</li>
-          <li>Isca de carne acebolada</li>
-          <li>Isca de frango acebolada</li>
+          <li>Abóbora assada</li>
+          <li>Abóbora refogada</li>
+          <li>Arroz</li>
+          <li>Arroz com legumes</li>
+          <li>Batata ao alho</li>
+          <li>Batata assada</li>
+          <li>Batata com cenoura e vagem ao alho</li>
+          <li>Batata com milho</li>
+          <li>Batata na manteiga</li>
+          <li>Brócolis ao alho</li>
+          <li>Brócolis com batata e cenoura ao alho</li>
+          <li>Brócolis com couve-flor ao alho</li>
+          <li>Creme de milho</li>
+          <li>Feijão</li>
+          <li>Legumes ao alho</li>
+          <li>Legumes assados</li>
+          <li>Legumes grelhados</li>
+          <li>Legumes na manteiga</li>
+          <li>Milho refogado</li>
+          <li>Purê de abóbora</li>
+          <li>Purê de banana da terra</li>
+          <li>Purê de batata</li>
+          <li>Purê de Batata doce</li>
+          <li>Purê de cenoura</li>
+          <li>Purê de mandioca</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-vegetarian" role="tabpanel" aria-labelledby="t-vegetarian">
+        <h3 class="panel-title" data-i18n="tab.vegetarian">Vegetarian</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Eggplant caponata</li>
+          <li>Mushroom ragù</li>
+          <li>Sautéed mushrooms with vegetables</li>
+          <li>Vegetable ratatouille</li>
+          <li>Zucchini caponata</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Caponata de abobrinha</li>
+          <li>Caponata de berinjela</li>
+          <li>Cogumelos refogados com legumes</li>
+          <li>Ragu de cogumelos</li>
+          <li>Ratatouille de legumes</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-pancakes" role="tabpanel" aria-labelledby="t-pancakes">
+        <h3 class="panel-title" data-i18n="tab.pancakes">Pancakes</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Cheese pancake with white sauce</li>
+          <li>Chicken pancake with white sauce</li>
+          <li>Ground beef pancake with tomato sauce</li>
+          <li>Ricotta and spinach pancake with red sauce</li>
+          <li>Spinach pancake with chicken and white sauce</li>
+          <li>Spinach pancake with ground beef and tomato sauce</li>
+          <li>Vegetable pancake with white sauce</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Panqueca de carne moída ao molho vermelho</li>
+          <li>Panqueca de espinafre com carne moída ao molho vermelho</li>
+          <li>Panqueca de espinafre com frango ao molho branco</li>
+          <li>Panqueca de frango com molho branco</li>
+          <li>Panqueca de legumes ao molho branco</li>
+          <li>Panqueca de queijos ao molho branco</li>
+          <li>Panqueca de ricota com espinafre ao molho vermelho</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-lasagnas" role="tabpanel" aria-labelledby="t-lasagnas">
+        <h3 class="panel-title" data-i18n="tab.lasagnas">Lasagnas</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Cheese lasagna with tomato sauce</li>
+          <li>Chicken lasagna</li>
+          <li>Eggplant and chicken lasagna</li>
+          <li>Eggplant and ground beef lasagna</li>
+          <li>Four-cheese lasagna</li>
+          <li>Ground beef lasagna</li>
+          <li>Ham and cheese lasagna</li>
+          <li>Mushroom lasagna</li>
+          <li>Ricotta and spinach lasagna</li>
+          <li>Vegetable lasagna</li>
+          <li>Zucchini and chicken lasagna</li>
+          <li>Zucchini lasagna bolognese</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
           <li>Lasanha 4 queijos</li>
           <li>Lasanha de abobrinha à bolonhesa</li>
           <li>Lasanha de abobrinha com frango</li>
@@ -664,124 +687,220 @@
           <li>Lasanha de carne moída</li>
           <li>Lasanha de cogumelos</li>
           <li>Lasanha de frango</li>
+          <li>Lasanha de legumes</li>
           <li>Lasanha de queijo e presunto</li>
+          <li>Lasanha de queijos</li>
           <li>Lasanha de ricota com espinafre</li>
-          <li>Lombo em cubos com legumes</li>
-          <li>Lombo suíno em tiras refogado com cebola e pimentões</li>
-          <li>Moqueca de banana-da-terra</li>
-          <li>Moqueca de camarão</li>
-          <li>Moqueca de peixe</li>
-          <li>Moqueca de peixe com camarão</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-bakes-pies" role="tabpanel" aria-labelledby="t-bakes-pies">
+        <h3 class="panel-title" data-i18n="tab.bakes-pies">Bakes &amp; pies</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Baked kibbeh</li>
+          <li>Baked pamonha with cheese filling</li>
+          <li>Baked pamonha with chicken filling</li>
+          <li>Calabresa sausage, tomato and cheese pie</li>
+          <li>Chicken escondidinho<small>Cassava mash bake</small></li>
+          <li>Chicken pie</li>
+          <li>Ground beef escondidinho<small>Cassava mash bake</small></li>
+          <li>Mushroom escondidinho<small>Cassava mash bake</small></li>
+          <li>Pumpkin stuffed with ground beef</li>
+          <li>Pumpkin stuffed with mushrooms</li>
+          <li>Pumpkin stuffed with spinach and bacon</li>
+          <li>Shrimp escondidinho<small>Cassava mash bake</small></li>
+          <li>Shrimp pie</li>
+          <li>Stew meat shepherd's pie</li>
+          <li>Tuna pie</li>
+          <li>Vegetable pie</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Abóbora recheada com carne moída</li>
+          <li>Abóbora recheada com cogumelos</li>
+          <li>Abóbora recheada com espinafre e bacon</li>
+          <li>Escondidinho de camarão</li>
+          <li>Escondidinho de carne de panela</li>
+          <li>Escondidinho de carne moída</li>
+          <li>Escondidinho de cogumelos</li>
+          <li>Escondidinho de frango</li>
           <li>Pamonha assada recheada com frango</li>
-          <li>Panqueca de carne moída ao molho vermelho</li>
-          <li>Panqueca de espinafre com carne moída ao molho vermelho</li>
-          <li>Panqueca de espinafre com frango ao molho branco</li>
-          <li>Panqueca de frango ao molho branco</li>
-          <li>Panqueca de queijos</li>
-          <li>Panqueca de ricota com espinafre</li>
-          <li>Peixe ao molho cremoso de cogumelos</li>
-          <li>Peixe ao molho cremoso de espinafre e tomate-cereja</li>
-          <li>Peixe assado com alcaparras, cebola e tomate-cereja</li>
-          <li>Peixe assado com legumes</li>
-          <li>Peixe assado no leite de coco</li>
+          <li>Pamonha assada recheada com queijo</li>
           <li>Quibe assado</li>
-          <li>Strogonoff de camarão</li>
-          <li>Strogonoff de carne</li>
-          <li>Strogonoff de frango</li>
           <li>Torta de atum</li>
           <li>Torta de camarão</li>
           <li>Torta de frango</li>
+          <li>Torta de legumes</li>
           <li>Torta de linguiça calabresa, tomate e queijo</li>
         </ul>
       </div>
 
-      <div class="menu-panel" id="m-side" role="tabpanel" aria-labelledby="t-side">
-        <h3 class="panel-title" data-i18n="tab.side">Sides &amp; vegetarian</h3>
+      <div class="menu-panel" id="m-stroganoffs" role="tabpanel" aria-labelledby="t-stroganoffs">
+        <h3 class="panel-title" data-i18n="tab.stroganoffs">Stroganoffs</h3>
         <ul class="dish-list" data-lang="en">
-          <li>Baked pamonha stuffed with cheese</li>
-          <li>Baked potatoes</li>
-          <li>Beans</li>
-          <li>Broccoli and cauliflower with garlic</li>
-          <li>Broccoli with potatoes and carrots in garlic</li>
-          <li>Buttered potatoes</li>
-          <li>Cheese lasagna</li>
-          <li>Corn cream</li>
-          <li>Eggplant caponata</li>
-          <li>Garlic potatoes</li>
-          <li>Garlic sautéed broccoli</li>
-          <li>Grilled vegetables</li>
-          <li>Mushroom escondidinho</li>
-          <li>Mushroom lasagna</li>
-          <li>Mushroom ragout</li>
+          <li>Beef stroganoff</li>
+          <li>Chicken stroganoff</li>
           <li>Mushroom stroganoff</li>
-          <li>Potatoes with carrots and green beans in garlic</li>
-          <li>Potatoes with corn</li>
-          <li>Potatoes with peas</li>
-          <li>Pumpkin stuffed with mushrooms</li>
-          <li>Rice</li>
-          <li>Rice with vegetables</li>
-          <li>Roasted pumpkin</li>
-          <li>Roasted vegetables</li>
-          <li>Sautéed corn</li>
-          <li>Sautéed mushrooms with vegetables</li>
-          <li>Sautéed pumpkin</li>
-          <li>Vegetable lasagna</li>
-          <li>Vegetable pancake with white sauce</li>
-          <li>Vegetable pie</li>
-          <li>Vegetable ratatouille</li>
-          <li>Vegetables in butter</li>
-          <li>Vegetables with garlic</li>
-          <li>Zucchini caponata</li>
+          <li>Shrimp stroganoff</li>
         </ul>
         <ul class="dish-list" data-lang="pt" lang="pt">
-          <li>Abóbora assada</li>
-          <li>Abóbora recheada com cogumelos</li>
-          <li>Abóbora refogada</li>
-          <li>Arroz</li>
-          <li>Arroz com legumes</li>
-          <li>Batata ao alho</li>
-          <li>Batata assada</li>
-          <li>Batata com cenoura e vagem ao alho</li>
-          <li>Batata com ervilhas</li>
-          <li>Batata com milho</li>
-          <li>Batata na manteiga</li>
-          <li>Brócolis ao alho</li>
-          <li>Brócolis com batata e cenoura ao alho</li>
-          <li>Brócolis com couve-flor ao alho</li>
-          <li>Caponata de abobrinha</li>
-          <li>Caponata de berinjela</li>
-          <li>Cogumelos refogados com legumes</li>
-          <li>Creme de milho</li>
-          <li>Escondidinho de cogumelos</li>
-          <li>Feijão</li>
-          <li>Lasanha de cogumelos</li>
-          <li>Lasanha de legumes</li>
-          <li>Lasanha de queijos</li>
-          <li>Legumes ao alho</li>
-          <li>Legumes assados</li>
-          <li>Legumes grelhados</li>
-          <li>Legumes na manteiga</li>
-          <li>Milho refogado</li>
-          <li>Pamonha assada recheada com queijo</li>
-          <li>Panqueca de legumes ao molho branco</li>
-          <li>Ragu de cogumelos</li>
-          <li>Ratatouille de legumes</li>
+          <li>Strogonoff de camarão</li>
+          <li>Strogonoff de carne</li>
           <li>Strogonoff de cogumelos</li>
-          <li>Torta de legumes</li>
+          <li>Strogonoff de frango</li>
         </ul>
       </div>
 
-      <div class="menu-panel" id="m-soup" role="tabpanel" aria-labelledby="t-soup">
-        <h3 class="panel-title" data-i18n="tab.soup">Soups &amp; creams</h3>
+      <div class="menu-panel" id="m-meat-poultry" role="tabpanel" aria-labelledby="t-meat-poultry">
+        <h3 class="panel-title" data-i18n="tab.meat-poultry">Meat &amp; poultry</h3>
         <ul class="dish-list" data-lang="en">
-          <li>Caldo verde with sausage<small>Kale and cassava</small></li>
-          <li>Chicken broth with cornmeal</li>
-          <li>Chicken broth with rice</li>
-          <li>Pea cream</li>
-          <li>Pea cream with bacon and sausage</li>
-          <li>Pumpkin cream</li>
-          <li>Pumpkin cream with bacon and sausage</li>
-          <li>Pumpkin cream with shrimp and coconut milk</li>
+          <li>Beef in cheese sauce</li>
+          <li>Beef in dark wine sauce</li>
+          <li>Beef in mushroom sauce</li>
+          <li>Beef meatballs in tomato sauce</li>
+          <li>Beef strips with onions</li>
+          <li>Bolognese chicken</li>
+          <li>Brazilian pot roast beef</li>
+          <li>Chicken fillet pizzaiola</li>
+          <li>Chicken fillet with onions</li>
+          <li>Chicken in turmeric sauce</li>
+          <li>Chicken meatball with sauce</li>
+          <li>Chicken moqueca</li>
+          <li>Chicken strips with onions</li>
+          <li>Chicken with teriyaki sauce</li>
+          <li>Diced pork loin with vegetables</li>
+          <li>Grilled boneless chicken thigh</li>
+          <li>Grilled pork neck steaks with onions</li>
+          <li>Ground beef Bolognese</li>
+          <li>Ground meat with vegetables</li>
+          <li>Pork loin strips sautéed with onions and peppers</li>
+          <li>Roast chicken with potatoes</li>
+          <li>Shredded chicken</li>
+          <li>Steak pizzaiola</li>
+          <li>Steak with onions</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Almôndega de frango ao molho</li>
+          <li>Almôndegas de carne ao molho</li>
+          <li>Bife à pizzaiolo</li>
+          <li>Bife acebolado</li>
+          <li>Carne ao molho de cogumelos</li>
+          <li>Carne ao molho de queijos</li>
+          <li>Carne ao molho escuro</li>
+          <li>Carne de panela</li>
+          <li>Carne moída à bolonhesa</li>
+          <li>Carne moída com legume</li>
+          <li>Copa lombo grelhado acebolado</li>
+          <li>Coxa desossada grelhada</li>
+          <li>Filé de frango à pizzaiolo</li>
+          <li>Filé de frango acebolado</li>
+          <li>Frango à bolonhesa</li>
+          <li>Frango ao molho de açafrão</li>
+          <li>Frango ao molho teriyaki</li>
+          <li>Frango assado</li>
+          <li>Frango desfiado</li>
+          <li>Isca de carne acebolada</li>
+          <li>Isca de frango acebolada</li>
+          <li>Lombo em cubos com legumes</li>
+          <li>Lombo suíno em tiras refogado com cebola e pimentões</li>
+          <li>Moqueca de frango</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-moquecas" role="tabpanel" aria-labelledby="t-moquecas">
+        <h3 class="panel-title" data-i18n="tab.moquecas">Moquecas</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Fish and shrimp moqueca</li>
+          <li>Fish moqueca</li>
+          <li>Plantain moqueca</li>
+          <li>Shrimp moqueca</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Moqueca de banana-da-terra</li>
+          <li>Moqueca de camarão</li>
+          <li>Moqueca de peixe</li>
+          <li>Moqueca de peixe com camarão</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-asian-style" role="tabpanel" aria-labelledby="t-asian-style">
+        <h3 class="panel-title" data-i18n="tab.asian-style">Asian-style</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Beef teriyaki</li>
+          <li>Chicken stir-fry with peppers and peanuts</li>
+          <li>Korean fried chicken</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Carne ao molho teriyaki</li>
+          <li>Frango coreano</li>
+          <li>Frango xadrez</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-fish-seafood" role="tabpanel" aria-labelledby="t-fish-seafood">
+        <h3 class="panel-title" data-i18n="tab.fish-seafood">Fish &amp; seafood</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Baked fish with capers, onion and cherry tomatoes</li>
+          <li>Baked fish with vegetables</li>
+          <li>Creamy shrimp</li>
+          <li>Fish baked in coconut milk</li>
+          <li>Fish in creamy mushroom sauce</li>
+          <li>Fish in creamy spinach and cherry tomato sauce</li>
+          <li>Sautéed shrimp</li>
+          <li>Shrimp in cheese sauce</li>
+          <li>Shrimp internacional<small>Baked rice with creamy shrimp</small></li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Camarão ao molho de queijos</li>
+          <li>Camarão cremoso</li>
+          <li>Camarão internacional</li>
+          <li>Camarão salteado</li>
+          <li>Peixe ao molho cremoso de cogumelos</li>
+          <li>Peixe ao molho cremoso de espinafre e tomate cereja</li>
+          <li>Peixe assado com alcaparras, cebola e tomate cereja</li>
+          <li>Peixe assado com legumes</li>
+          <li>Peixe assado no leite de coco</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-bobos" role="tabpanel" aria-labelledby="t-bobos">
+        <h3 class="panel-title" data-i18n="tab.bobos">Bobós</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Chicken bobó<small>Cassava and coconut stew</small></li>
+          <li>Shrimp bobó<small>Cassava and coconut stew</small></li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Bobó de camarão</li>
+          <li>Bobó de frango</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-rice-dishes" role="tabpanel" aria-labelledby="t-rice-dishes">
+        <h3 class="panel-title" data-i18n="tab.rice-dishes">Rice dishes</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Rice with beef</li>
+          <li>Rice with calabresa sausage</li>
+          <li>Rice with chicken<small>Galinhada</small></li>
+          <li>Rice with vegetables and ground beef</li>
+        </ul>
+        <ul class="dish-list" data-lang="pt" lang="pt">
+          <li>Arroz com carne</li>
+          <li>Arroz com frango<small>Galinhada</small></li>
+          <li>Arroz com legumes e carne moída</li>
+          <li>Arroz com linguiça</li>
+        </ul>
+      </div>
+
+      <div class="menu-panel" id="m-soups" role="tabpanel" aria-labelledby="t-soups">
+        <h3 class="panel-title" data-i18n="tab.soups">Soups</h3>
+        <ul class="dish-list" data-lang="en">
+          <li>Caldo verde with sausage<small>Collard greens and cassava</small></li>
+          <li>Chicken and rice soup<small>Canja</small></li>
+          <li>Chicken soup with cornmeal<small>Canja com fubá</small></li>
+          <li>Pumpkin cream soup</li>
+          <li>Pumpkin cream soup with bacon and sausage</li>
+          <li>Pumpkin cream soup with shrimp and coconut milk</li>
+          <li>Split pea cream soup</li>
+          <li>Split pea cream soup with bacon and sausage</li>
           <li>Vegetable soup with beef</li>
           <li>Vegetable soup with chicken</li>
         </ul>
@@ -826,7 +945,6 @@
           <li>Sushi</li>
         </ul>
       </div>
-
       </div>
       <div class="pager">
         <button type="button" data-step="-1" data-i18n="menu.prev">← Previous</button>
@@ -986,7 +1104,7 @@
     'hero.cta': 'Planeje suas refeições',
     'hero.cta2': 'Conheça os serviços',
     'hero.m1': '<strong>Desde 2016</strong>Atuando como chef particular',
-    'hero.m2': '<strong>90+ pratos</strong>Brasileiros &amp; internacionais',
+    'hero.m2': '<strong>130+ pratos</strong>Brasileiros &amp; internacionais',
     'hero.m3': '<strong>2 serviços</strong>Home cooking &amp; chef particular',
     'intro.quote': '“Em poucas horas, um mês inteiro de <em>comida de verdade, caseira,</em> esperando no seu freezer.”',
     'p1.t': 'Fresco &amp; nutritivo',
@@ -1040,9 +1158,19 @@
     'menu.search': 'Encontre um prato',
     'menu.prev': '← Anterior',
     'menu.next': 'Próxima →',
-    'tab.main': 'Pratos principais',
-    'tab.side': 'Acompanhamentos &amp; vegetarianos',
-    'tab.soup': 'Sopas &amp; cremes',
+    'tab.side-dishes': 'Acompanhamentos',
+    'tab.vegetarian': 'Vegetarianos',
+    'tab.pancakes': 'Panquecas',
+    'tab.lasagnas': 'Lasanhas',
+    'tab.bakes-pies': 'Assados e tortas',
+    'tab.stroganoffs': 'Strogonoffs',
+    'tab.meat-poultry': 'Carnes e aves',
+    'tab.moquecas': 'Moquecas',
+    'tab.asian-style': 'Orientais',
+    'tab.fish-seafood': 'Peixes e frutos do mar',
+    'tab.bobos': 'Bobós',
+    'tab.rice-dishes': 'Arroz',
+    'tab.soups': 'Sopas e caldos',
     'tab.special': 'Preparações especiais',
     'note.special': '<strong>Preparações especiais</strong>Preparações especiais podem exigir mais trabalho do que os pratos do nosso cardápio. Dependendo do prato, pode não ser possível incluir outras receitas na mesma sessão. Entre em contato conosco para conversarmos!',
     'about.alt': 'Chef Aliliam Carla com seu dólmã',
